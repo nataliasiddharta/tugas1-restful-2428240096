@@ -15,3 +15,20 @@ th { background: #eaeef5; }
 button { padding: 6px 12px; cursor: pointer; }
 .info { padding: 12px; background: #fff; border-radius: 6px; }
 .error { color: #b00020; }
+
+/* Form */
+.form { display: flex; flex-direction: column; gap: 12px; max-width: 520px; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field input:not([type=checkbox]), .field select { padding: 8px; border: 1px solid #b8bfce; border-radius: 4px; font: inherit; }
+.field .invalid { border-color: #b00020; background: #fff6f7; }
+.err { color: #b00020; }
+.check { display: flex; gap: 8px; align-items: center; }
+fieldset { border: 1px solid #d5d9e4; border-radius: 6px; display: flex; flex-direction: column; gap: 12px; }
+.ok { border-left: 4px solid #1b8a3a; margin-bottom: 16px; }
+pre { background: #f0f2f7; padding: 8px; border-radius: 4px; overflow: auto; }
+
+/* Auth */
+.akun { margin-left: auto; display: flex; gap: 12px; align-items: center; }
+.sukses { color: #1b6e32; }
+.aksi { display: flex; gap: 12px; align-items: center; }
+.bahaya { background: #b00020; color: #fff; border: 0; border-radius: 4px; }

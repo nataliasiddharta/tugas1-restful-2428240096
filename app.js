@@ -13,6 +13,10 @@ app.use(
 );
 app.use(express.json());
 
+// Autentikasi JWT (rute /auth/register, /auth/login, /auth/me)
+const { router: authRouter, requireAuth, requireAdmin } = require("./auth");
+app.use("/auth", authRouter);
+
 // ==============================================================
 // 1. KONEKSI KE MONGODB ATLAS
 // ==============================================================
@@ -93,7 +97,7 @@ app.get("/", (req, res) => {
 });
 
 // --- RUTE DOSEN (Untuk kebutuhan Referencing) ---
-app.post("/dosen", async (req, res, next) => {
+app.post("/dosen", requireAuth, async (req, res, next) => {
   try {
     const dosenBaru = await Dosen.create(req.body);
     res.status(201).json({ status: "success", data: dosenBaru });
@@ -183,7 +187,7 @@ app.get("/courses/:id", async (req, res, next) => {
 });
 
 // POST /courses : Tambah Matkul + ID Dosen + Embedded Jadwal
-app.post("/courses", async (req, res, next) => {
+app.post("/courses", requireAuth, async (req, res, next) => {
   try {
     const baru = await Course.create(req.body);
     res.status(201).json({
@@ -197,7 +201,7 @@ app.post("/courses", async (req, res, next) => {
 });
 
 // PUT /courses/:id
-app.put("/courses/:id", async (req, res, next) => {
+app.put("/courses/:id", requireAuth, async (req, res, next) => {
   try {
     const updated = await Course.findByIdAndUpdate(req.params.id, req.body, {
       new: true,
@@ -221,7 +225,7 @@ app.put("/courses/:id", async (req, res, next) => {
 });
 
 // DELETE /courses/:id
-app.delete("/courses/:id", async (req, res, next) => {
+app.delete("/courses/:id", requireAdmin, async (req, res, next) => {
   try {
     const deleted = await Course.findByIdAndDelete(req.params.id);
     if (!deleted) {

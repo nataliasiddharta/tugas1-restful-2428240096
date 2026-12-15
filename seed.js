@@ -39,6 +39,20 @@ const mongoose = require("mongoose");
     );
   }
 
+  // Akun admin (email & password dari .env, tidak ditulis di kode)
+  if (process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
+    const hash = await require("bcryptjs").hash(process.env.ADMIN_PASSWORD, 10);
+    await db.collection("users").updateOne(
+      { email: process.env.ADMIN_EMAIL.toLowerCase() },
+      {
+        $set: { nama: "Administrator", role: "admin", password: hash, updatedAt: now },
+        $setOnInsert: { createdAt: now, __v: 0 },
+      },
+      { upsert: true }
+    );
+    console.log("Admin siap:", process.env.ADMIN_EMAIL);
+  }
+
   console.log("Seed selesai: dosen =", await db.collection("dosens").countDocuments(),
     ", courses =", await db.collection("courses").countDocuments());
   await mongoose.disconnect();
