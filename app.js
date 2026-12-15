@@ -1,8 +1,16 @@
 require("dotenv").config();
+// Hindari error "querySrv ECONNREFUSED" saat DNS bawaan jaringan menolak query SRV (mongodb+srv)
+require("dns").setServers(["8.8.8.8", "1.1.1.1"]);
 const express = require("express");
 const mongoose = require("mongoose");
+const cors = require("cors");
 
 const app = express();
+app.use(
+  cors({
+    origin: process.env.CORS_ORIGIN || "http://localhost:5173",
+  })
+);
 app.use(express.json());
 
 // ==============================================================
@@ -11,11 +19,11 @@ app.use(express.json());
 mongoose
   .connect(process.env.MONGO_URI)
   .then((conn) => {
-    console.log(`✅ MongoDB Terhubung ke host: ${conn.connection.host}`);
-    console.log(`✅ Nama Database: ${conn.connection.name}`);
+    console.log(`MongoDB Terhubung ke host: ${conn.connection.host}`);
+    console.log(`Nama Database: ${conn.connection.name}`);
   })
   .catch((err) => {
-    console.error(`❌ Gagal koneksi ke MongoDB: ${err.message}`);
+    console.error(`Gagal koneksi ke MongoDB: ${err.message}`);
     process.exit(1);
   });
 
@@ -254,9 +262,9 @@ app.use((err, req, res, next) => {
 });
 
 // 5. MENJALANKAN SERVER
-const PORT = process.env.PORT || 4000;
+const PORT = process.env.PORT || 3000;
 if (process.env.NODE_ENV !== "production") {
-  app.listen(PORT, () => console.log(`🚀 Server berjalan di http://localhost:${PORT}`));
+  app.listen(PORT, () => console.log(` Server berjalan di http://localhost:${PORT}`));
 }
 
 module.exports = app;
